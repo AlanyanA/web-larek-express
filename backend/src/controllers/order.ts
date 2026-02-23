@@ -41,7 +41,7 @@ const postOrder = async (req: Request, res: Response, next: NextFunction) => {
     await validateOrder(order);
     const id = faker.database.mongodbObjectId();
     return res.status(201).send({ id, total: order.total });
-  } catch (error: any) {
+  } catch (error: unknown) {
     if (error instanceof BadRequest) {
       return next(error);
     }

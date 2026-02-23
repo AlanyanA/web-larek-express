@@ -36,6 +36,6 @@ const productSchema = new Schema<IProduct>({
     type: Number,
     default: null
   }
-});
+}, { versionKey: false });
 
 export default mongoose.model<IProduct>('product', productSchema);
